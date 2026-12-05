@@ -1,0 +1,8 @@
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src ./src
+RUN uv sync --extra mlops --no-dev --no-cache
+COPY params.yaml ./params.yaml
+ENV PATH="/app/.venv/bin:$PATH"
+CMD ["sh", "-c", "python -m digits_mlops.data && python -m digits_mlops.train && python -m digits_mlops.export && cp artifacts/digits_cnn.onnx /models/digits_cnn.onnx"]

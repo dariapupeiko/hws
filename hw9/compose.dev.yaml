@@ -1,0 +1,5 @@
+services:
+  api:
+    volumes:
+      - ./src/digits_mlops:/app/digits_mlops:ro
+    command: ["uvicorn", "digits_mlops.api:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

@@ -5,3 +5,4 @@ resources:
   - resourcequota.yaml
   - deployment.yaml
   - service.yaml
+  - limitrange.yaml

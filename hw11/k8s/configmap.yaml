@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: digits-config
+  namespace: digits-mlops
+data:
+  MODEL_PATH: /models/digits_cnn.onnx

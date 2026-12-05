@@ -36,3 +36,17 @@ stages:
       - src/digits_mlops/export.py
     outs:
       - artifacts/digits_cnn.onnx
+
+  profile:
+    cmd: uv run --extra mlops python -m digits_mlops.profile
+    deps:
+      - data/digits.npz
+      - src/digits_mlops/profile.py
+      - src/digits_mlops/train.py
+      - src/digits_mlops/model.py
+    params:
+      - train
+    metrics:
+      - reports/profile.json
+    outs:
+      - reports/training.prof

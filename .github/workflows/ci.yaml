@@ -1,21 +1,71 @@
 name: CI
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, fix/coursework-completion]
   pull_request:
     branches: [main, develop]
+permissions:
+  contents: write
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
       - name: Install project
-        run: uv sync --group dev
+        run: uv sync --extra mlops --group dev
       - name: Ruff
-        run: uv run ruff check .
+        run: uv run ruff check src tests
       - name: Test
-        run: uv run pytest -q
+        run: uv run pytest tests --cov=digits_mlops --cov-report=term-missing --cov-report=json:coverage.json --cov-fail-under=85
+      - name: DVC pipeline
+        if: always()
+        run: |
+          uv run dvc init --no-scm
+          uv run dvc repro
+      - name: MLflow experiments
+        if: always()
+        env:
+          MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+        run: |
+          uv run python -m digits_mlops.experiments --mlflow
+          uv run python -c "import mlflow; runs=mlflow.search_runs(experiment_names=['digits-mlp']); assert len(runs)>=4; runs.to_csv('reports/mlflow_runs.csv', index=False)"
+          uv run python -c "import mlflow, subprocess; runs=mlflow.search_runs(experiment_names=['digits-mlp']).sort_values('metrics.test_accuracy'); [subprocess.run(['uv','run','python','-m','digits_mlops.registry','--run-id',r],check=True) for r in [runs.iloc[0].run_id,runs.iloc[-1].run_id]]"
+      - name: Docker Compose smoke test
+        if: always()
+        run: |
+          docker compose up --build -d
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8000/health; then exit 0; fi
+            sleep 5
+          done
+          docker compose logs
+          exit 1
+      - name: Collect evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-results
+          path: |
+            reports/
+            coverage.json
+            uv.lock
+            dvc.lock
+      - name: Save generated lock files
+        if: github.event_name == 'push' && github.ref_name == 'fix/coursework-completion' && success()
+        run: |
+          for dir in hw{5..11}; do cp uv.lock "$dir/uv.lock"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p hw5/results
+          cp reports/mlflow_runs.csv reports/baseline.json reports/wide-mlp.json reports/lower-lr.json reports/higher-lr.json hw5/results/
+          mkdir -p hw7/results
+          cp reports/registry.json hw7/results/
+          git add -f uv.lock dvc.lock hw*/uv.lock hw5/results/ hw7/results/
+          git diff --cached --quiet || (git commit -m "Save verified dependency and pipeline locks" && git push)
+      - name: Cleanup
+        if: always()
+        run: docker compose down

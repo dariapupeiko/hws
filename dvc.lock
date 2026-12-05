@@ -1,0 +1,134 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run python -m digits_mlops.data --output data/digits.npz
+    deps:
+    - path: params.yaml
+      hash: md5
+      md5: 7749a2311b883372c725ddf4909d9532
+      size: 135
+    - path: src/digits_mlops/data.py
+      hash: md5
+      md5: 6eb7bfde48adbaa71cb55a1c4614cd0e
+      size: 2194
+    params:
+      params.yaml:
+        data:
+          seed: 42
+          test_size: 0.2
+    outs:
+    - path: data/digits.npz
+      hash: md5
+      md5: 5758df0465df2de1eaa4f1c71374f706
+      size: 70488
+  train:
+    cmd: uv run python -m digits_mlops.train --data data/digits.npz --params 
+      params.yaml
+    deps:
+    - path: data/digits.npz
+      hash: md5
+      md5: 5758df0465df2de1eaa4f1c71374f706
+      size: 70488
+    - path: params.yaml
+      hash: md5
+      md5: 7749a2311b883372c725ddf4909d9532
+      size: 135
+    - path: src/digits_mlops/model.py
+      hash: md5
+      md5: e6bad97bf713c7745740d31f50d63d5c
+      size: 963
+    - path: src/digits_mlops/train.py
+      hash: md5
+      md5: 68f668ea4729ad6291a7c0d1af8c0ae6
+      size: 5588
+    params:
+      params.yaml:
+        train:
+          seed: 42
+          epochs: 12
+          batch_size: 64
+          learning_rate: 0.002
+          channels: 16
+          dropout: 0.1
+    outs:
+    - path: artifacts/model.pt
+      hash: md5
+      md5: 6faf154eb020bec654c18f1fe9b52b91
+      size: 29181
+    - path: reports/train_metrics.json
+      hash: md5
+      md5: 3cdc0a50e10a7abdad57e3bcd0ace56a
+      size: 102
+  evaluate:
+    cmd: uv run python -m digits_mlops.evaluate
+    deps:
+    - path: artifacts/model.pt
+      hash: md5
+      md5: 6faf154eb020bec654c18f1fe9b52b91
+      size: 29181
+    - path: data/digits.npz
+      hash: md5
+      md5: 5758df0465df2de1eaa4f1c71374f706
+      size: 70488
+    - path: src/digits_mlops/evaluate.py
+      hash: md5
+      md5: f2613d898a032d53d26d75d34c7d0fa3
+      size: 1394
+    outs:
+    - path: reports/evaluation.json
+      hash: md5
+      md5: 07063a80fd07e1fe350b8f1e1fff9150
+      size: 1160
+  export:
+    cmd: uv run python -m digits_mlops.export
+    deps:
+    - path: artifacts/model.pt
+      hash: md5
+      md5: 6faf154eb020bec654c18f1fe9b52b91
+      size: 29181
+    - path: src/digits_mlops/export.py
+      hash: md5
+      md5: fa6ea9202e4a781c3983a320fa5871f2
+      size: 1553
+    outs:
+    - path: artifacts/digits_cnn.onnx
+      hash: md5
+      md5: f732674ca927eaf8cf9768872606df32
+      size: 27360
+  profile:
+    cmd: uv run --extra mlops python -m digits_mlops.profile
+    deps:
+    - path: data/digits.npz
+      hash: md5
+      md5: 5758df0465df2de1eaa4f1c71374f706
+      size: 70488
+    - path: src/digits_mlops/model.py
+      hash: md5
+      md5: e6bad97bf713c7745740d31f50d63d5c
+      size: 963
+    - path: src/digits_mlops/profile.py
+      hash: md5
+      md5: daec5566e477e14ecc20533a739da52c
+      size: 1284
+    - path: src/digits_mlops/train.py
+      hash: md5
+      md5: 68f668ea4729ad6291a7c0d1af8c0ae6
+      size: 5588
+    params:
+      params.yaml:
+        train:
+          seed: 42
+          epochs: 12
+          batch_size: 64
+          learning_rate: 0.002
+          channels: 16
+          dropout: 0.1
+    outs:
+    - path: reports/profile.json
+      hash: md5
+      md5: 0e66e17c5d9327c9e898d6c60ccbd8ce
+      size: 89
+    - path: reports/training.prof
+      hash: md5
+      md5: 8e5517586e9fcef9abf1204acb655120
+      size: 867905

@@ -1,6 +1,8 @@
-"""Register the latest MLflow model artifact and set its candidate alias."""
+"""Register model versions and promote the highest-accuracy candidate."""
 
 import argparse
+import json
+from pathlib import Path
 
 
 def main() -> None:
@@ -9,12 +11,21 @@ def main() -> None:
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--name", default="digits-cnn")
-    parser.add_argument("--alias", default="candidate")
+    parser.add_argument("--name", default="digits-mlp")
     args = parser.parse_args()
+    client = MlflowClient()
     version = mlflow.register_model(f"runs:/{args.run_id}/model", args.name)
-    MlflowClient().set_registered_model_alias(args.name, args.alias, version.version)
-    print(f"Registered {args.name} version {version.version} as {args.alias}")
+    versions = client.search_model_versions(f"name = '{args.name}'")
+    scores = {
+        v.version: client.get_run(v.run_id).data.metrics["test_accuracy"]
+        for v in versions
+    }
+    champion = max(scores, key=lambda v: (scores[v], int(v)))
+    client.set_registered_model_alias(args.name, "champion", champion)
+    result = {"registered": version.version, "champion": champion, "accuracy": scores}
+    Path("reports").mkdir(exist_ok=True)
+    Path("reports/registry.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":

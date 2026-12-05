@@ -4,12 +4,15 @@ metadata:
   name: digits-api
   namespace: digits-mlops
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: digits-api
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   template:
     metadata:
       labels:
