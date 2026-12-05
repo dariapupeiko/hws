@@ -1,0 +1,38 @@
+stages:
+  prepare:
+    cmd: uv run python -m digits_mlops.data --output data/digits.npz
+    deps:
+      - src/digits_mlops/data.py
+      - params.yaml
+    params:
+      - data
+    outs:
+      - data/digits.npz
+  train:
+    cmd: uv run python -m digits_mlops.train --data data/digits.npz --params params.yaml
+    deps:
+      - data/digits.npz
+      - src/digits_mlops/model.py
+      - src/digits_mlops/train.py
+      - params.yaml
+    params:
+      - train
+    outs:
+      - artifacts/model.pt
+    metrics:
+      - reports/train_metrics.json
+  evaluate:
+    cmd: uv run python -m digits_mlops.evaluate
+    deps:
+      - data/digits.npz
+      - artifacts/model.pt
+      - src/digits_mlops/evaluate.py
+    metrics:
+      - reports/evaluation.json
+  export:
+    cmd: uv run python -m digits_mlops.export
+    deps:
+      - artifacts/model.pt
+      - src/digits_mlops/export.py
+    outs:
+      - artifacts/digits_cnn.onnx
