@@ -116,7 +116,11 @@ def run_training(
         metrics_file.write_text(json.dumps(test_scores, indent=2) + "\n", encoding="utf-8")
         if mlflow is not None:
             mlflow.log_metrics({f"test_{key}": value for key, value in test_scores.items()})
-            mlflow.pytorch.log_model(model, artifact_path="model")
+            mlflow.pytorch.log_model(
+                model,
+                artifact_path="model",
+                input_example=arrays["x_test"][:1, None].astype(np.float32),
+            )
             mlflow.log_artifact(str(metrics_file))
         return test_scores
     finally:
