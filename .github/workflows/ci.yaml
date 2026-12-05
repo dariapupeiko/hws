@@ -7,15 +7,50 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
       - name: Install project
-        run: uv sync --group dev
+        run: uv sync --extra mlops --group dev
       - name: Ruff
         run: uv run ruff check .
       - name: Test
-        run: uv run pytest -q
+        run: uv run pytest --cov=digits_mlops --cov-report=term-missing --cov-report=json:coverage.json --cov-fail-under=85
+      - name: DVC pipeline
+        if: always()
+        run: |
+          uv run dvc init --no-scm
+          uv run dvc repro
+      - name: MLflow experiments
+        if: always()
+        env:
+          MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+        run: |
+          uv run python -m digits_mlops.experiments --mlflow
+          uv run python -c "import mlflow; runs=mlflow.search_runs(experiment_names=['digits-cnn']); runs.to_csv('reports/mlflow_runs.csv', index=False)"
+      - name: Docker Compose smoke test
+        if: always()
+        run: |
+          docker compose up --build -d
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8000/health; then exit 0; fi
+            sleep 5
+          done
+          docker compose logs
+          exit 1
+      - name: Collect evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-results
+          path: |
+            reports/
+            coverage.json
+            uv.lock
+            dvc.lock
+      - name: Cleanup
+        if: always()
+        run: docker compose down
