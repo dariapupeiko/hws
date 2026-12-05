@@ -1,9 +1,12 @@
-# ДЗ 6. Эксперименты и профилирование
-
-Изменение гиперпараметров CNN и анализ операций PyTorch.
+# ДЗ 6. DVC и профилирование
 
 ```bash
 uv sync --extra mlops
+uv run dvc init --subdir
+uv run dvc exp run --queue -S train.learning_rate=0.001
+uv run dvc exp run --queue -S train.channels=32
+uv run dvc queue start
+uv run dvc exp show
 uv run python -m digits_mlops.torch_profile
-uv run python -m pdb -m digits_mlops.train
 ```
+Лучший эксперимент: `uv run dvc exp apply <имя>`.

@@ -9,7 +9,7 @@ stages:
     outs:
       - data/digits.npz
   train:
-    cmd: uv run python -m digits_mlops.train --data data/digits.npz --params params.yaml
+    cmd: uv run python -m digits_mlops.train --data data/digits.npz --params params.yaml --mlflow
     deps:
       - data/digits.npz
       - src/digits_mlops/model.py
@@ -30,7 +30,7 @@ stages:
     metrics:
       - reports/evaluation.json
   export:
-    cmd: uv run python -m digits_mlops.export
+    cmd: uv run --extra mlops python -m digits_mlops.export
     deps:
       - artifacts/model.pt
       - src/digits_mlops/export.py

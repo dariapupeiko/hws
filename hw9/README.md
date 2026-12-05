@@ -1,7 +1,8 @@
 # ДЗ 9. Docker Compose
 
-Запуск обучения и API через общий том.
-
 ```bash
-docker compose up --build
+docker compose up --build -d
+uv run python check_api.py
+docker compose down
 ```
+Проверка health и predict после готовности API.

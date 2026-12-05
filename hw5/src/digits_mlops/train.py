@@ -1,7 +1,9 @@
 """Deterministic CPU training and optional MLflow experiment logging."""
 
 import argparse
+import hashlib
 import json
+import subprocess
 import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -94,6 +96,16 @@ def run_training(
         mlflow.set_experiment("digits-cnn")
         mlflow.start_run()
         mlflow.log_params(asdict(cfg))
+        for key, command in {
+            "git_commit": ["git", "rev-parse", "HEAD"],
+            "git_branch": ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+        }.items():
+            value = subprocess.run(command, capture_output=True, text=True, check=False)
+            mlflow.set_tag(key, value.stdout.strip() or "unknown")
+        digest = hashlib.sha256()
+        for key in sorted(arrays):
+            digest.update(arrays[key].tobytes())
+        mlflow.set_tag("dataset_sha256", digest.hexdigest())
     try:
         for epoch in range(cfg.epochs):
             model.train()
@@ -107,6 +119,7 @@ def run_training(
             epoch_loss = total_loss / len(arrays["y_train"])
             if mlflow is not None:
                 mlflow.log_metric("train_loss", epoch_loss, step=epoch + 1)
+                mlflow.log_metric("train_accuracy", evaluate_arrays(model, arrays["x_train"], arrays["y_train"])["accuracy"], step=epoch + 1)
         test_scores = evaluate_arrays(model, arrays["x_test"], arrays["y_test"])
         out = Path(output)
         out.parent.mkdir(parents=True, exist_ok=True)
