@@ -18,6 +18,14 @@ spec:
       labels:
         app: digits-api
     spec:
+      initContainers:
+        - name: seed-model
+          image: digits-model:0.1.0
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "test -f /models/digits_cnn.onnx || cp /seed/digits_cnn.onnx /models/"]
+          volumeMounts:
+            - name: models
+              mountPath: /models
       containers:
         - name: api
           image: digits-serve:0.1.0

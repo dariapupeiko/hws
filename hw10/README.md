@@ -1,7 +1,10 @@
 # ДЗ 10. Kubernetes
 
-Deployment и Service для ONNX API.
-
 ```bash
-kubectl apply -k k8s
+bash prepare.sh
+kubectl -n digits-mlops get pods,svc
+kubectl -n digits-mlops rollout restart deployment/digits-api
+kubectl -n digits-mlops rollout status deployment/digits-api
+kubectl -n digits-mlops rollout undo deployment/digits-api
+kubectl -n digits-mlops scale deployment/digits-api --replicas=4
 ```
