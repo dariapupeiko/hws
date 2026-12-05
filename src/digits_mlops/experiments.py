@@ -1,4 +1,4 @@
-"""Compare tracked CNN experiments by changing architecture and optimizer settings."""
+"""Compare tracked MLP experiments by changing architecture and optimizer settings."""
 
 import argparse
 import json
@@ -18,8 +18,9 @@ def main() -> None:
     baseline = read_config(args.params)
     variants = [
         ("baseline", baseline),
-        ("wide-cnn", replace(baseline, channels=32)),
+        ("wide-mlp", replace(baseline, channels=32)),
         ("lower-lr", replace(baseline, learning_rate=0.0005)),
+        ("higher-lr", replace(baseline, learning_rate=0.01)),
     ]
     results = {}
     for name, cfg in variants:

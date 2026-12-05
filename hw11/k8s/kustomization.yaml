@@ -1,0 +1,9 @@
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - pvc.yaml
+  - resourcequota.yaml
+  - deployment.yaml
+  - service.yaml
+  - limitrange.yaml
+  - secret.yaml

@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digits-api
+  namespace: digits-mlops
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: digits-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: digits-api
+    spec:
+      initContainers:
+        - name: seed-model
+          image: digits-model:0.1.0
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "test -f /models/digits_cnn.onnx || cp /seed/digits_cnn.onnx /models/"]
+          volumeMounts:
+            - name: models
+              mountPath: /models
+      containers:
+        - name: api
+          image: digits-serve:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: digits-config
+            - secretRef:
+                name: digits-secret
+                optional: true
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: digit-models
