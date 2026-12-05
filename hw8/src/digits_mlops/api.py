@@ -8,7 +8,7 @@ import numpy as np
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="Digits CNN inference", version="0.1.0")
+app = FastAPI(title="Digits MLP inference", version="0.1.0")
 
 
 class PredictRequest(BaseModel):

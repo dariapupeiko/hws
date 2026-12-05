@@ -1,4 +1,4 @@
-"""Profile CNN training operations on CPU."""
+"""Profile MLP training operations on CPU."""
 from pathlib import Path
 
 import torch

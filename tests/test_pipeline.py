@@ -36,7 +36,7 @@ def test_pipeline(workspace, monkeypatch):
 def test_experiments_and_profile(workspace, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["experiments"])
     experiments.main()
-    assert (workspace / "reports/wide-cnn.json").is_file()
+    assert (workspace / "reports/wide-mlp.json").is_file()
     monkeypatch.setattr(sys, "argv", ["profile"])
     profile.main()
     assert (workspace / "reports/training.prof").is_file()
@@ -58,7 +58,7 @@ def test_registry(workspace, monkeypatch):
     monkeypatch.setitem(sys.modules, "mlflow.tracking", mlflow.tracking)
     monkeypatch.setattr(sys, "argv", ["registry", "--run-id", "b"])
     registry.main()
-    client.set_registered_model_alias.assert_called_once_with("digits-cnn", "champion", "2")
+    client.set_registered_model_alias.assert_called_once_with("digits-mlp", "champion", "2")
 
 
 def test_tracking(workspace, monkeypatch):

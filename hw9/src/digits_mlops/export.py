@@ -1,4 +1,4 @@
-"""Export trained CNN to ONNX with batch-size flexibility and parity checks."""
+"""Export trained MLP to ONNX with batch-size flexibility and parity checks."""
 
 import argparse
 from pathlib import Path

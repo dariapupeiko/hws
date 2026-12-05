@@ -91,7 +91,7 @@ def run_training(
         import mlflow as _mlflow
 
         mlflow = _mlflow
-        mlflow.set_experiment("digits-cnn")
+        mlflow.set_experiment("digits-mlp")
         mlflow.start_run()
         mlflow.log_params(asdict(cfg))
     try:

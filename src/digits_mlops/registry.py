@@ -11,7 +11,7 @@ def main() -> None:
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--name", default="digits-cnn")
+    parser.add_argument("--name", default="digits-mlp")
     args = parser.parse_args()
     client = MlflowClient()
     version = mlflow.register_model(f"runs:/{args.run_id}/model", args.name)
