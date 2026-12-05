@@ -1,36 +1,15 @@
-# Digits MLOps
+# MLOps
 
-Handwritten digit classification using scikit-learn Digits (8×8 grayscale images) and a PyTorch CNN. The project covers HW1–HW11.
+Классификация рукописных цифр Digits с помощью CNN.
 
-## Setup
-
-Python 3.12 and uv are required.
-
-```bash
-uv sync --extra mlops
-uv run ruff check .
-uv run pytest --cov=digits_mlops --cov-report=term-missing --cov-fail-under=85
-```
-
-## Coursework
-
-See [assignment overview](docs/assignments.md).
-
-```bash
-uv run --extra mlops dvc repro
-uv run --extra mlops python -m digits_mlops.experiments --mlflow
-uv run --extra mlops python -m digits_mlops.profile
-uv run --extra mlops python -m digits_mlops.export
-```
-
-## Deployment
-
-```bash
-docker compose up --build
-```
-
-API: `/health` and `/predict`. Kubernetes manifests are in `k8s/`. The model must be available in the mounted volume before serving.
-
-## Verification
-
-Implementation is present; experimental metrics and infrastructure checks must be recorded from actual runs. See GitHub Actions for CI results. No unverified measurements are reported.
+- [ДЗ 1. Настройка проекта](hw1/)
+- [ДЗ 2. Gitflow](hw2/)
+- [ДЗ 3. DVC](hw3/)
+- [ДЗ 4. Тестирование PyTorch](hw4/)
+- [ДЗ 5. MLflow](hw5/)
+- [ДЗ 6. DVC Experiments](hw6/)
+- [ДЗ 7. Registry и ONNX](hw7/)
+- [ДЗ 8. Docker](hw8/)
+- [ДЗ 9. Docker Compose](hw9/)
+- [ДЗ 10. Kubernetes](hw10/)
+- [ДЗ 11. Ресурсы Kubernetes](hw11/)

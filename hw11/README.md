@@ -1,7 +1,7 @@
-# HW11: Kubernetes configuration and storage
+# ДЗ 11. Ресурсы Kubernetes
 
-Part of the Digits CNN MLOps coursework.
+ConfigMap, PVC, ResourceQuota и LimitRange.
 
-## Status
-
-Assignment-specific implementation and verification evidence are being separated from the shared project. This document is a scaffold, not a completed assignment report.
+```bash
+kubectl apply -k k8s
+```

@@ -1,3 +1,8 @@
-# ДЗ 6. DVC Experiments и профилирование
+# ДЗ 6. DVC Experiments
 
-Самостоятельное оформление задания пока не завершено.
+Профилирование обучения и конфигурация DVC.
+
+```bash
+uv sync --extra mlops
+uv run python -m digits_mlops.profile
+```

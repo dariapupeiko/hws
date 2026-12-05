@@ -1,3 +1,7 @@
 # ДЗ 10. Kubernetes
 
-Самостоятельное оформление задания пока не завершено.
+Deployment и Service для ONNX API.
+
+```bash
+kubectl apply -k k8s
+```

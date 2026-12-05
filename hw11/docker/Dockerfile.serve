@@ -1,0 +1,7 @@
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+WORKDIR /app
+RUN uv pip install --system --no-cache numpy onnxruntime fastapi 'uvicorn[standard]'
+COPY src/digits_mlops/__init__.py src/digits_mlops/api.py ./digits_mlops/
+ENV MODEL_PATH=/models/digits_cnn.onnx
+EXPOSE 8000
+CMD ["uvicorn", "digits_mlops.api:app", "--host", "0.0.0.0", "--port", "8000"]

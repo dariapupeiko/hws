@@ -1,3 +1,8 @@
-# ДЗ 7. Model Registry и ONNX
+# ДЗ 7. Registry и ONNX
 
-Самостоятельное оформление задания пока не завершено.
+Регистрация модели и экспорт ONNX.
+
+```bash
+uv sync --extra mlops
+uv run python -m digits_mlops.export
+```

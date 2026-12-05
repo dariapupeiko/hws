@@ -1,3 +1,7 @@
 # ДЗ 2. Gitflow
 
-Самостоятельное оформление задания пока не завершено.
+Работа через feature-ветки, develop и Pull Requests.
+
+```bash
+git log --graph --oneline --all
+```

@@ -1,3 +1,8 @@
-# ДЗ 5. Эксперименты MLflow
+# ДЗ 5. MLflow
 
-Самостоятельное оформление задания пока не завершено.
+Сравнение конфигураций CNN с MLflow.
+
+```bash
+uv sync --extra mlops
+uv run python -m digits_mlops.experiments --mlflow
+```
