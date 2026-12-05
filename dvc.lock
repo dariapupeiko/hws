@@ -53,7 +53,7 @@ stages:
     outs:
     - path: artifacts/model.pt
       hash: md5
-      md5: aa10586cb9d0896f87e07fcd383f565c
+      md5: 6faf154eb020bec654c18f1fe9b52b91
       size: 29181
     - path: reports/train_metrics.json
       hash: md5
@@ -64,7 +64,7 @@ stages:
     deps:
     - path: artifacts/model.pt
       hash: md5
-      md5: aa10586cb9d0896f87e07fcd383f565c
+      md5: 6faf154eb020bec654c18f1fe9b52b91
       size: 29181
     - path: data/digits.npz
       hash: md5
@@ -84,7 +84,7 @@ stages:
     deps:
     - path: artifacts/model.pt
       hash: md5
-      md5: aa10586cb9d0896f87e07fcd383f565c
+      md5: 6faf154eb020bec654c18f1fe9b52b91
       size: 29181
     - path: src/digits_mlops/export.py
       hash: md5
@@ -93,7 +93,7 @@ stages:
     outs:
     - path: artifacts/digits_cnn.onnx
       hash: md5
-      md5: 815ab9ca7c657e96183b91f9dd7cc998
+      md5: f732674ca927eaf8cf9768872606df32
       size: 27360
   profile:
     cmd: uv run --extra mlops python -m digits_mlops.profile
@@ -126,9 +126,9 @@ stages:
     outs:
     - path: reports/profile.json
       hash: md5
-      md5: f34eb02b7adc4483a831ba700f448855
-      size: 88
+      md5: 0e66e17c5d9327c9e898d6c60ccbd8ce
+      size: 89
     - path: reports/training.prof
       hash: md5
-      md5: 2d31697ce15949f9031268b0b14aa210
+      md5: 8e5517586e9fcef9abf1204acb655120
       size: 867905
