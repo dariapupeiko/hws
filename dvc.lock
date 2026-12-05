@@ -35,12 +35,12 @@ stages:
       size: 135
     - path: src/digits_mlops/model.py
       hash: md5
-      md5: 82b3ca375c6bca1f9c4b942a838afced
-      size: 1226
+      md5: e6bad97bf713c7745740d31f50d63d5c
+      size: 963
     - path: src/digits_mlops/train.py
       hash: md5
-      md5: 9b946b4d60833539d8f528021ca3c2c7
-      size: 5580
+      md5: 68f668ea4729ad6291a7c0d1af8c0ae6
+      size: 5588
     params:
       params.yaml:
         train:
@@ -53,19 +53,19 @@ stages:
     outs:
     - path: artifacts/model.pt
       hash: md5
-      md5: 82dbdce42d476447265fd45236d88fd4
-      size: 58353
+      md5: aa10586cb9d0896f87e07fcd383f565c
+      size: 29181
     - path: reports/train_metrics.json
       hash: md5
-      md5: 71c2962ab869e07191dcf80384e01867
+      md5: 3cdc0a50e10a7abdad57e3bcd0ace56a
       size: 102
   evaluate:
     cmd: uv run python -m digits_mlops.evaluate
     deps:
     - path: artifacts/model.pt
       hash: md5
-      md5: 82dbdce42d476447265fd45236d88fd4
-      size: 58353
+      md5: aa10586cb9d0896f87e07fcd383f565c
+      size: 29181
     - path: data/digits.npz
       hash: md5
       md5: 5758df0465df2de1eaa4f1c71374f706
@@ -77,24 +77,24 @@ stages:
     outs:
     - path: reports/evaluation.json
       hash: md5
-      md5: f2082960d735e17eabc2136e4e4ca857
+      md5: 07063a80fd07e1fe350b8f1e1fff9150
       size: 1160
   export:
     cmd: uv run python -m digits_mlops.export
     deps:
     - path: artifacts/model.pt
       hash: md5
-      md5: 82dbdce42d476447265fd45236d88fd4
-      size: 58353
+      md5: aa10586cb9d0896f87e07fcd383f565c
+      size: 29181
     - path: src/digits_mlops/export.py
       hash: md5
-      md5: 676e5b0fdf8e7050407006bfc7ce4bf4
+      md5: fa6ea9202e4a781c3983a320fa5871f2
       size: 1553
     outs:
     - path: artifacts/digits_cnn.onnx
       hash: md5
-      md5: c42af756ed51dfd6ae5c9d629e2fefd5
-      size: 56924
+      md5: 815ab9ca7c657e96183b91f9dd7cc998
+      size: 27360
   profile:
     cmd: uv run --extra mlops python -m digits_mlops.profile
     deps:
@@ -104,16 +104,16 @@ stages:
       size: 70488
     - path: src/digits_mlops/model.py
       hash: md5
-      md5: 82b3ca375c6bca1f9c4b942a838afced
-      size: 1226
+      md5: e6bad97bf713c7745740d31f50d63d5c
+      size: 963
     - path: src/digits_mlops/profile.py
       hash: md5
       md5: daec5566e477e14ecc20533a739da52c
       size: 1284
     - path: src/digits_mlops/train.py
       hash: md5
-      md5: 9b946b4d60833539d8f528021ca3c2c7
-      size: 5580
+      md5: 68f668ea4729ad6291a7c0d1af8c0ae6
+      size: 5588
     params:
       params.yaml:
         train:
@@ -126,9 +126,9 @@ stages:
     outs:
     - path: reports/profile.json
       hash: md5
-      md5: 8c58eb122107e70b501572a282c05414
+      md5: f34eb02b7adc4483a831ba700f448855
       size: 88
     - path: reports/training.prof
       hash: md5
-      md5: b4ade8009058c027e27d0ad7435ddf3d
-      size: 871675
+      md5: 2d31697ce15949f9031268b0b14aa210
+      size: 867905
