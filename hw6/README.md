@@ -1,8 +1,9 @@
-# ДЗ 6. DVC Experiments
+# ДЗ 6. Эксперименты и профилирование
 
-Профилирование обучения и конфигурация DVC.
+Изменение гиперпараметров CNN и анализ операций PyTorch.
 
 ```bash
 uv sync --extra mlops
-uv run python -m digits_mlops.profile
+uv run python -m digits_mlops.torch_profile
+uv run python -m pdb -m digits_mlops.train
 ```
