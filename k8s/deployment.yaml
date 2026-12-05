@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digits-api
+  namespace: digits-mlops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: digits-api
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: digits-api
+    spec:
+      containers:
+        - name: api
+          image: digits-serve:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: digits-config
+            - secretRef:
+                name: digits-secret
+                optional: true
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: digit-models
