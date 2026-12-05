@@ -20,6 +20,7 @@ def main() -> None:
         ("baseline", baseline),
         ("wide-mlp", replace(baseline, channels=32)),
         ("lower-lr", replace(baseline, learning_rate=0.0005)),
+        ("higher-lr", replace(baseline, learning_rate=0.01)),
     ]
     results = {}
     for name, cfg in variants:
