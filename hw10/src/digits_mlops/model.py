@@ -4,8 +4,8 @@ import torch
 from torch import nn
 
 
-class DigitCNN(nn.Module):
-    """MLP classifier; legacy class name retained for compatibility."""
+class DigitMLP(nn.Module):
+    """Multilayer perceptron classifier."""
 
     def __init__(self, channels: int = 16, dropout: float = 0.1) -> None:
         super().__init__()

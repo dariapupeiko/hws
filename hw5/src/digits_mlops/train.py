@@ -16,7 +16,7 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 from digits_mlops.data import load_dataset
-from digits_mlops.model import DigitCNN
+from digits_mlops.model import DigitMLP
 
 
 @dataclass(frozen=True)
@@ -59,7 +59,7 @@ def _loader(images: np.ndarray, labels: np.ndarray, batch: int, seed: int) -> Da
 
 
 def evaluate_arrays(
-    model: DigitCNN, images: np.ndarray, labels: np.ndarray
+    model: DigitMLP, images: np.ndarray, labels: np.ndarray
 ) -> dict[str, float]:
     model.eval()
     with torch.inference_mode():
@@ -84,7 +84,7 @@ def run_training(
 ) -> dict[str, float]:
     cfg.validate()
     set_seed(cfg.seed)
-    model = DigitCNN(channels=cfg.channels, dropout=cfg.dropout)
+    model = DigitMLP(channels=cfg.channels, dropout=cfg.dropout)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg.learning_rate)
     criterion = nn.CrossEntropyLoss()
     loader = _loader(arrays["x_train"], arrays["y_train"], cfg.batch_size, cfg.seed)
@@ -141,17 +141,17 @@ def run_training(
             mlflow.end_run()
 
 
-def load_model(checkpoint: str | Path) -> DigitCNN:
+def load_model(checkpoint: str | Path) -> DigitMLP:
     contents = torch.load(checkpoint, map_location="cpu", weights_only=True)
     cfg = TrainConfig(**contents["config"])
-    model = DigitCNN(cfg.channels, cfg.dropout)
+    model = DigitMLP(cfg.channels, cfg.dropout)
     model.load_state_dict(contents["state_dict"])
     model.eval()
     return model
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train a convolutional digit classifier")
+    parser = argparse.ArgumentParser(description="Train a multilayer perceptron digit classifier")
     parser.add_argument("--data", default="data/digits.npz")
     parser.add_argument("--params", default="params.yaml")
     parser.add_argument("--output", default="artifacts/model.pt")

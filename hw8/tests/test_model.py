@@ -1,12 +1,12 @@
 import pytest
 import torch
 
-from digits_mlops.model import DigitCNN
+from digits_mlops.model import DigitMLP
 
 
 @pytest.mark.unit
 def test_network_dimensions_and_gradients():
-    network = DigitCNN(channels=8)
+    network = DigitMLP(channels=8)
     predictions = network(torch.rand(3, 1, 8, 8))
     assert predictions.shape == (3, 10)
     predictions.mean().backward()
@@ -16,6 +16,6 @@ def test_network_dimensions_and_gradients():
 @pytest.mark.unit
 def test_network_rejects_bad_input():
     with pytest.raises(ValueError):
-        DigitCNN()(torch.zeros(2, 64))
+        DigitMLP()(torch.zeros(2, 64))
     with pytest.raises(ValueError):
-        DigitCNN(channels=0)
+        DigitMLP(channels=0)
