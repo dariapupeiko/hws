@@ -1,7 +1,3 @@
-# HW2: Gitflow and pull requests
+# ДЗ 2. Gitflow
 
-Part of the Digits CNN MLOps coursework.
-
-## Status
-
-Assignment-specific implementation and verification evidence are being separated from the shared project. This document is a scaffold, not a completed assignment report.
+Самостоятельное оформление задания пока не завершено.
